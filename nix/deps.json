@@ -389,13 +389,13 @@
    "jar": "sha256-TJsPpIHjbXF2845XLBNGVkJM+WAbwZCFXQ+JR435AcY=",
    "pom": "sha256-29OXmkXlxrTctXwOcZYcPezbfgifW49bk3VMLI4XiXM="
   },
-  "org/graalvm/sdk#nativeimage/25.5.5.0.3": {
-   "jar": "sha256-uNM3qdQTFplTKFtgC7G9JD8bKUoQZUoyR1H1ayqI10k=",
-   "pom": "sha256-CTIefAOHFELnQ+S2aznk4rU0egMDSl12Xr5kbL79XtY="
+  "org/graalvm/sdk#nativeimage/25.6.5.1": {
+   "jar": "sha256-uKYF1IFYPs3GxdA/P7L/0h83Smi8LVkI+mDdYfKABps=",
+   "pom": "sha256-6z09GjbpscTq7Hn0JPRMjHlw9U943mjW7BqGbycCCf4="
   },
-  "org/graalvm/sdk#word/25.5.5.0.3": {
-   "jar": "sha256-EaIcf2oTK9IcVm7EuLOX+wZlbbXSk/9Slm7oWCt53dE=",
-   "pom": "sha256-7XigdQfj0Rc8C0sBnAsHWM2Mx80rtg+OFAOcxKmjz6E="
+  "org/graalvm/sdk#word/25.6.5.1": {
+   "jar": "sha256-1rlgyGDOZAw2ByG+u2GVRf+nmSmIWNrncW3uf9caabg=",
+   "pom": "sha256-3pXMrWmOZso6rrKfJMaOYeMZ3fXy8ZJDGoqBewM4TkI="
   },
   "org/jspecify#jspecify/1.0.1": {
    "jar": "sha256-Bw118mH+TFuCAlCDZnFffy1GYPiMjvfm01deSMloO2Y=",
