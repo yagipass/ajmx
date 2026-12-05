@@ -56,6 +56,8 @@ A pull request:
 
 Merge the release pull request that [tagpr](https://github.com/Songmu/tagpr) keeps open, after approving its checks. Label it `tagpr:minor` or `tagpr:major` for more than a patch release. `build.yml` then tags `vX.Y.Z`, publishes the attested binaries and `install.sh` as a GitHub release, updates `Formula/ajmx.rb` in [yagipass/homebrew-tap](https://github.com/yagipass/homebrew-tap), and deploys the docs site to Cloudflare Workers. tagpr writes the version in `gradle.properties` and `nix/ajmx.nix`, so do not edit it by hand.
 
+To publish the docs site without a release, such as after a fix to `docs/content` alone, run `gh workflow run docs-deploy.yml --ref main`. It deploys the docs on `main`, so check first that they describe no behavior that is not released yet.
+
 Updating the tap needs the secret `HOMEBREW_TAP_TOKEN`, a token that can push to it. The docs deploy runs in the `Cloudflare` environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 The `checks` jobs of runs on `main` push the `ajmx` package and its Gradle dependencies to [ajmx.cachix.org](https://app.cachix.org/cache/ajmx), so a release is in the cache before it is tagged. They run in the `Cachix` environment, and only their last step gets its secret `CACHIX_AUTH_TOKEN`. Runs on other refs, such as pull requests, only pull from the cache.
