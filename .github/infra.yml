@@ -174,3 +174,10 @@ spec:
     deployment_branch_policy:
       custom_branch_policies:
       - name: main
+  - name: Update
+    wait_timer: 0
+    can_admins_bypass: true
+    reviewers: []
+    deployment_branch_policy:
+      custom_branch_policies:
+      - name: main
