@@ -30,6 +30,8 @@ The docs site in `docs/` is built with [ox-content](https://github.com/ubugeeei-
 | `pnpm dev` | serve the site and reload on changes |
 | `pnpm build` | build the site into `docs/dist` |
 
+pnpm in nixpkgs lags behind, so `nix/pnpm.nix` installs the official release binaries at the version of `packageManager` in `docs/package.json`. To change the version, edit `packageManager` and replace each hash in `nix/pnpm.nix` with the one `nix store prefetch-file https://github.com/pnpm/pnpm/releases/download/v<version>/pnpm-<asset>.tar.gz` prints.
+
 ## Rules
 
 - `./gradlew check` fails on unformatted code, including members out of the order set in `build.gradle.kts`, and on any javac (`-Xlint:all -Werror`) or Error Prone warning.
