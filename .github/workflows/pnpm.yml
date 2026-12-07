@@ -1,0 +1,136 @@
+name: pnpm
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to move to now, such as 12.27.0. Leave empty for the newest release that is 7 days old.
+        type: string
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      from: ${{ steps.version.outputs.from }}
+      to: ${{ steps.version.outputs.to }}
+      body: ${{ steps.version.outputs.body }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pick the version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          from=$(jq -r '.packageManager | ltrimstr("pnpm@")' docs/package.json)
+          if [[ -n $REQUESTED ]]; then
+            to=$REQUESTED
+            why="the version requested when the workflow was run by hand"
+          else
+            latest=$(curl -fsS https://registry.npmjs.org/-/package/pnpm/dist-tags | jq -r .latest)
+            cutoff=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+            to=$(gh api 'repos/pnpm/pnpm/releases?per_page=100' | jq -r --arg latest "$latest" --arg cutoff "$cutoff" '
+              def ver: ltrimstr("v") | split(".") | map(tonumber);
+              map(select(
+                (.draft or .prerelease | not)
+                and (.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
+                and .published_at <= $cutoff
+                and (.tag_name | ver) <= ($latest | ver)
+              ))
+              | max_by(.tag_name | ver) // error("no pnpm release is 7 days old")
+              | .tag_name | ltrimstr("v")
+            ')
+            why="the newest release that is 7 days old"
+            if [[ $(printf '%s\n' "$from" "$to" | sort -V | tail -n 1) == "$from" ]]; then
+              to=$from
+            fi
+          fi
+          if [[ ! $to =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Not a pnpm version: $to"
+            exit 1
+          fi
+          if [[ $to == "$from" ]]; then
+            echo "pnpm is already at $from."
+            exit 0
+          fi
+          {
+            echo "from=$from"
+            echo "to=$to"
+            echo "body=Bumps pnpm from \`$from\` to \`$to\`, $why."
+          } >> "$GITHUB_OUTPUT"
+
+      - if: steps.version.outputs.to != ''
+        uses: cachix/install-nix-action@v32.1.0
+
+      - name: Update pnpm
+        if: steps.version.outputs.to != ''
+        env:
+          FROM: ${{ steps.version.outputs.from }}
+          TO: ${{ steps.version.outputs.to }}
+        run: |
+          set -euo pipefail
+          sed -i "s/\"pnpm@$FROM\"/\"pnpm@$TO\"/" docs/package.json
+          assets=$(sed -n 's/^    \([a-z0-9-]*\) = "sha256-[^"]*";$/\1/p' nix/pnpm.nix)
+          for asset in $assets; do
+            hash=$(nix store prefetch-file --json "https://github.com/pnpm/pnpm/releases/download/v$TO/pnpm-$asset.tar.gz" | jq -r .hash)
+            sed -i "s|^    $asset = \"sha256-[^\"]*\";\$|    $asset = \"$hash\";|" nix/pnpm.nix
+          done
+          nix develop .#docs --command sh -c 'cd docs && pnpm install --lockfile-only'
+          git diff --binary -- docs/package.json docs/pnpm-lock.yaml nix/pnpm.nix > "$RUNNER_TEMP/pnpm.patch"
+
+      - if: steps.version.outputs.to != ''
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pnpm-patch
+          path: ${{ runner.temp }}/pnpm.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  pull-request:
+    needs: update
+    if: needs.update.outputs.to != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: Update
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: pnpm-patch
+          path: ${{ runner.temp }}/pnpm
+
+      - run: git apply "$RUNNER_TEMP/pnpm/pnpm.patch"
+
+      - uses: actions/create-github-app-token@v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ secrets.UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: peter-evans/create-pull-request@v8.1.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: build/update-pnpm
+          delete-branch: true
+          commit-message: "build(nix): bump pnpm from ${{ needs.update.outputs.from }} to ${{ needs.update.outputs.to }}"
+          title: "build(nix): bump pnpm from ${{ needs.update.outputs.from }} to ${{ needs.update.outputs.to }}"
+          labels: dependencies
+          body: ${{ needs.update.outputs.body }}
