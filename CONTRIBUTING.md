@@ -30,7 +30,7 @@ The docs site in `docs/` is built with [ox-content](https://github.com/ubugeeei-
 | `pnpm dev` | serve the site and reload on changes |
 | `pnpm build` | build the site into `docs/dist` |
 
-pnpm in nixpkgs lags behind, so `nix/pnpm.nix` installs the official release binaries at the version of `packageManager` in `docs/package.json`. To change the version, edit `packageManager` and replace each hash in `nix/pnpm.nix` with the one `nix store prefetch-file https://github.com/pnpm/pnpm/releases/download/v<version>/pnpm-<asset>.tar.gz` prints.
+pnpm in nixpkgs lags behind, so `nix/pnpm.nix` installs the official release binaries at the version of `packageManager` in `docs/package.json`. Every Monday, `pnpm.yml` opens a pull request that moves it to the newest release that is 7 days old. To move to another version now, run `gh workflow run pnpm.yml --ref main -f version=<version>`.
 
 ## Rules
 
@@ -80,3 +80,5 @@ go run github.com/Songmu/insmith/cmd/insmith@v0.0.4 \
 The repository settings, labels, rulesets, environments and Actions permissions are managed with [gh-infra](https://github.com/babarot/gh-infra) in `.github/infra.yml`. To change them, edit the file, review the difference with `gh infra plan .github/infra.yml`, and apply it with `gh infra apply .github/infra.yml`. Applying needs admin access to the repository.
 
 Secrets are not managed by gh-infra, and it never deletes an environment. Do those in the repository settings on GitHub.
+
+`pnpm.yml` opens its pull requests as a GitHub App, so that CI runs on them. It runs in the `Update` environment, which needs the secrets `UPDATE_APP_CLIENT_ID` and `UPDATE_APP_PRIVATE_KEY`: the client ID and a private key of a GitHub App installed on this repository with read and write access to contents and pull requests.
