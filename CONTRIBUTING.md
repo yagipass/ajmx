@@ -60,7 +60,7 @@ Merge the release pull request that [tagpr](https://github.com/Songmu/tagpr) kee
 
 To publish the docs site without a release, such as after a fix to `docs/content` alone, run `gh workflow run docs-deploy.yml --ref main`. It deploys the docs on `main`, so check first that they describe no behavior that is not released yet.
 
-Updating the tap needs the secret `HOMEBREW_TAP_TOKEN`, a token that can push to it. The docs deploy runs in the `Cloudflare` environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+Updating the tap runs in the `Homebrew` environment with `HOMEBREW_TAP_TOKEN`, a token that can push to it. The docs deploy runs in the `Cloudflare` environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 The `checks` jobs of runs on `main` push the `ajmx` package and its Gradle dependencies to [ajmx.cachix.org](https://app.cachix.org/cache/ajmx), so a release is in the cache before it is tagged. They run in the `Cachix` environment, and only their last step gets its secret `CACHIX_AUTH_TOKEN`. Runs on other refs, such as pull requests, only pull from the cache.
 
