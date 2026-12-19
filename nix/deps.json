@@ -166,23 +166,23 @@
    "jar": "sha256-FIFMHxpzf94KLVbEei8Cz0yMXe50h1bEdj5nTK4hQlA=",
    "pom": "sha256-XUG8QBmthbh+kDS6D/MJbHtmhWoOz2TGGaXQvhxwaCQ="
   },
-  "org/graalvm/buildtools#graalvm-reachability-metadata/1.1.20": {
+  "org/graalvm/buildtools#graalvm-reachability-metadata/1.1.21": {
    "jar": "sha256-aCpHXQmzrBFSZysvcGyI9UtgSPbIijOmll973yTagEo=",
-   "module": "sha256-ECie3plLbzBr61j/jYRLbPWbee+3CxMUrj4y5YHWnWo=",
-   "pom": "sha256-b72QC/gyIf2gwQ2AhlBjA2M3+oyMLiuoOB0iqYoj/bo="
+   "module": "sha256-jOnFxAUaeEUNQ//EVt5TVzysuO+0p4EL/616Lo+aMeQ=",
+   "pom": "sha256-K2prVY9GeEn0uNzSeyKlIAUMBwkFZfCPwHFaXcPXtkc="
   },
-  "org/graalvm/buildtools#native-gradle-plugin/1.1.20": {
-   "jar": "sha256-W5bWt1buf6uW2p4bkAtpskbWTeO8muxMmMqLu1jHsCg=",
-   "module": "sha256-ZThVWWvnYpAWBbZ8qGXITwGWRaZ6cvH4Wm+ZYbxEiO8=",
-   "pom": "sha256-iDOh4r04W7+dv2bCM834rLkjPI8cMkCI5qeFXxM0u6w="
+  "org/graalvm/buildtools#native-gradle-plugin/1.1.21": {
+   "jar": "sha256-F/EywKUTkLfkrewXxyi0W4jNOJjF0ophiZEXm6veo+s=",
+   "module": "sha256-GJd/HhLvZeBkBCBSvTNCwJxxvFtGWtGIl4ClmC/KbSQ=",
+   "pom": "sha256-l7CKAxxLVFnoDEUInOHvQqGkzQT+W4NlFLtkajAqy9A="
   },
-  "org/graalvm/buildtools#utils/1.1.20": {
-   "jar": "sha256-kKsWphtVWoxfv6zJCN/1+kW8ZVgAMrBflgU82fmulGw=",
-   "module": "sha256-k/0aAzta6bvwE7rFa6H3ehOsObmQE5T/UiXUHAIN85U=",
-   "pom": "sha256-nDZRqSc/m6vkXz37dgLnjic3j1IUy9QcdWhudYwOuPI="
+  "org/graalvm/buildtools#utils/1.1.21": {
+   "jar": "sha256-fJXT+A2hpjgHieIoK+rhRe5nSU36VpPsG5t/lYzJBjg=",
+   "module": "sha256-xczjiTXFhF8mVD3FjBjlu0W0KIAlVIMYyUkuVBefHNM=",
+   "pom": "sha256-GgC93zCrz2H8N0B97puC40bDpnxSXApBmiHkK1Jhke4="
   },
-  "org/graalvm/buildtools/native#org.graalvm.buildtools.native.gradle.plugin/1.1.20": {
-   "pom": "sha256-BsmG/ZFpbFTP+uKIUmTgw+4TPOCMCP+QpWNoEPiK+VY="
+  "org/graalvm/buildtools/native#org.graalvm.buildtools.native.gradle.plugin/1.1.21": {
+   "pom": "sha256-9E8Isd04zbLdiwSPefHOtWNDx9ZOff2Q6KS7N0hiO6g="
   },
   "org/jetbrains#annotations/13.0": {
    "jar": "sha256-rOKhDcji1f00kl7KwD5JiLLA+FFlDJS4zvSbob0RFHg=",
