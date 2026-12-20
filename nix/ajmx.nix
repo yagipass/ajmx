@@ -62,7 +62,12 @@ buildGraalvmNativeImage {
   inherit version;
   src = "${jar}/ajmx-cli.jar";
   graalvmDrv = graalvm;
-  extraNativeImageBuildArgs = [ "-Os" ];
+  extraNativeImageBuildArgs = [
+    "-Os"
+    # GraalVM 25.6 no longer links libmanagement_ext on its own, so the link
+    # fails with an undefined Java_com_sun_management_internal_OperatingSystemImpl_initialize0.
+    "-H:NativeLinkerOption=-lmanagement_ext"
+  ];
 
   doInstallCheck = true;
   installCheckPhase = ''
