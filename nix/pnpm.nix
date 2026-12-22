@@ -13,9 +13,9 @@ let
     x86_64-linux = "linux-x64-musl";
   };
   hashes = {
-    darwin-arm64 = "sha256-Qx8veEmPljXO5AVwvZbQaOavZabE0EzdE4x6ya1rMVI=";
-    linux-arm64-musl = "sha256-gYLiOX5b/IG222BxMzB3QzLzXmgPHc+DiiikefYwKik=";
-    linux-x64-musl = "sha256-bkxrc7IS4x6TTsoEV0v1nWk/i9NILDt0MHpG9vHlOnk=";
+    darwin-arm64 = "sha256-Rxi7KQisIc6rFqvE2dB12e9MSZiYLpWzNIRvk4Y4GlI=";
+    linux-arm64-musl = "sha256-B0PZiBtvtTHtRMDJL96aBk53wCJ9l2J5Tl7+Slt7rQE=";
+    linux-x64-musl = "sha256-yZaJXiSH3GlGM2V20YjySsLtMVdZ8Qm+oO9Sne6sOwY=";
   };
   inherit (stdenvNoCC.hostPlatform) system;
   asset = assets.${system} or (throw "pnpm: unsupported system ${system}");
