@@ -278,24 +278,24 @@
   "com/google/auto/value#auto-value-parent/1.11.1": {
    "pom": "sha256-dplsqMnewXH9WbQvWnOnTRjsOskzoxaXzBkuUtWm4C4="
   },
-  "com/google/errorprone#error_prone_annotation/2.53.0": {
-   "jar": "sha256-38jrIkKfk+m0VYk/Zdqt4pM/LrYelyKUYHbjT0ZcGIY=",
-   "pom": "sha256-GrdqG76JNzEJepROqvOv72gkK5rfnUjiN33fMFeJ25o="
+  "com/google/errorprone#error_prone_annotation/2.54.0": {
+   "jar": "sha256-FagKuzWafzMeB5Xvy3wY6vDEBUKHuuNEaMbleEzg7ws=",
+   "pom": "sha256-D19xJOmE8qPsVz//dP52onsEU1FdQEly3IifLehUHec="
   },
-  "com/google/errorprone#error_prone_annotations/2.53.0": {
-   "jar": "sha256-zS1pIVOOqnSaOLAmx6K+utjE1GGt0xd93AcYd1X6xkQ=",
-   "pom": "sha256-59TddqE4loQVVsakASAaOKWCwf4BJCchBqhMhWvvy+E="
+  "com/google/errorprone#error_prone_annotations/2.54.0": {
+   "jar": "sha256-nzh3rRg64b2IH1+mCeOpEmUuk7e2ACmqO0FsKK36KCk=",
+   "pom": "sha256-H1MJNx+f+7FigOTLzmhXhAi4yOs6NEtSeiOqhIOUjiM="
   },
-  "com/google/errorprone#error_prone_check_api/2.53.0": {
-   "jar": "sha256-xbohllMA3YL0Y0cqaSoC1xsFmci+xNfIONEBb6oW5uE=",
-   "pom": "sha256-V06EdLJ/2UER5noczEneA8BD/Cj5L1BwxZ+Sl5XD3zU="
+  "com/google/errorprone#error_prone_check_api/2.54.0": {
+   "jar": "sha256-EBmyH8COfCgBHxhwFxrkZZC5MCj9Himd4qsxC2lJHeI=",
+   "pom": "sha256-QuwjJptTV4G1OFRb+adXL/jR3sW8GDkVEWCQaN5p4eY="
   },
-  "com/google/errorprone#error_prone_core/2.53.0": {
-   "jar": "sha256-kh/ifafgI6eUStrAhoF4RWxmgoppdzbGOYy+kQo9mHY=",
-   "pom": "sha256-WzkJFcpAwMO84kiUx3sApKHqsAfjALDV3GDK5FBzBZs="
+  "com/google/errorprone#error_prone_core/2.54.0": {
+   "jar": "sha256-pwXaN2pSyHHrZCH2IHG+Cd0PpmGqI/h/9nqPcKN998w=",
+   "pom": "sha256-Sfb0qPimPsFxmYqdxAOXSImIh13j3hx9MPFVixle/Zw="
   },
-  "com/google/errorprone#error_prone_parent/2.53.0": {
-   "pom": "sha256-yExer+9jrsvlyDfm5r0kg9O91VERUF5CauGs/r0kP90="
+  "com/google/errorprone#error_prone_parent/2.54.0": {
+   "pom": "sha256-LQISewxcUdg/NYGQil/tkM6QMG+gpcLqxP4N7IPEbs8="
   },
   "com/google/googlejavaformat#google-java-format-parent/2.0.0": {
    "pom": "sha256-1FmI2tJAdpMYPeA311LBk1/vAXpbgaDDMMVaGy1/tcE="
@@ -378,16 +378,16 @@
    "jar": "sha256-3Huc7dyaaKH/qdZrXWKWfKOENxKmcRJ8WmwYTyOk+UA=",
    "pom": "sha256-E8kLz0VZwxY6357e7uR015OPHT+46xEdK9i6HTC2lwI="
   },
-  "org/commonmark#commonmark-ext-gfm-tables/0.29.0": {
-   "jar": "sha256-8mPShMB5Ww3dYHHU+pafZ9RgZEwggo5RlXrVrsDXVhI=",
-   "pom": "sha256-IKZ4MLqW03gm638zVKnzkMqifh9mr2cCn/ae98LzO9E="
+  "org/commonmark#commonmark-ext-gfm-tables/0.33.0": {
+   "jar": "sha256-DH1N1KZedlJvWrb4pa1cYUj4vU2bSLAh6kUpCIBwyxk=",
+   "pom": "sha256-cjbzhvv9FTnJQcYw6UuOEt9ywH0jffrS6h+rHJ1BbDo="
   },
-  "org/commonmark#commonmark-parent/0.29.0": {
-   "pom": "sha256-EYuW9nM4jSi8bDNRm7mxl3C+WfWJNfIwvKnrCwgvbhk="
+  "org/commonmark#commonmark-parent/0.33.0": {
+   "pom": "sha256-ix1eWWeo0wnD4qgddCxF7OpPUh2OwEHJoPHJFTT3VIM="
   },
-  "org/commonmark#commonmark/0.29.0": {
-   "jar": "sha256-TJsPpIHjbXF2845XLBNGVkJM+WAbwZCFXQ+JR435AcY=",
-   "pom": "sha256-29OXmkXlxrTctXwOcZYcPezbfgifW49bk3VMLI4XiXM="
+  "org/commonmark#commonmark/0.33.0": {
+   "jar": "sha256-n5K6kxuTGNCR80kSkYWOthtRiwtVTLeVIM9kXVXDtTM=",
+   "pom": "sha256-F2lNA8jmwWhSe6kVxV3A1km5P8cyIHfTCzu17rlKLn4="
   },
   "org/graalvm/sdk#nativeimage/25.6.5.1": {
    "jar": "sha256-uKYF1IFYPs3GxdA/P7L/0h83Smi8LVkI+mDdYfKABps=",
