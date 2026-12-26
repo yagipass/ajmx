@@ -21,7 +21,7 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.Writer;
 import java.nio.CharBuffer;
-import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -169,7 +169,7 @@ public final class Cli {
       return List.of();
     }
     if (Inputs.parseJson(text, "--args") instanceof List<?> list) {
-      return new ArrayList<>(list);
+      return Collections.unmodifiableList(list);
     }
     throw new AjmxException(ErrorCode.INVALID_ARGUMENT, "--args must be a JSON array");
   }
