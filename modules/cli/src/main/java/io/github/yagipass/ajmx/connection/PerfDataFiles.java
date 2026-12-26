@@ -116,7 +116,7 @@ final class PerfDataFiles {
     try (DirectoryStream<Path> entries = Files.newDirectoryStream(dir, glob)) {
       List<Path> paths = new ArrayList<>();
       entries.forEach(paths::add);
-      return paths;
+      return List.copyOf(paths);
     } catch (IOException e) {
       return List.of();
     }

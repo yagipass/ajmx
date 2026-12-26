@@ -479,6 +479,13 @@ final class OperationsIT {
   }
 
   @Test
+  void nullArgumentReachesTheOperationInsteadOfBeingRejected() throws Exception {
+    Ajmx.Result r = ajmx("invoke", CACHE, "greet", "--args", "[null]");
+    assertEquals(0, r.exitCode(), r.stdout());
+    assertEquals("hello null", r.result().get("returnValue"));
+  }
+
+  @Test
   void ambiguousOverloadIsNotInvokedAndListsCandidates() throws Exception {
     Ajmx.Result r =
         ajmx("invoke", CACHE, "invalidate", "--args", "[\"user:123\"]")
