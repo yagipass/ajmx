@@ -13,7 +13,7 @@ workflows:
         - 'cachix/install-nix-action@v32.1.1'
         - 'graalvm/setup-graalvm@v1.6.11'
         - 'gradle/actions@v6.5.0'
-        - 'songmu/tagpr@v1.22.0'
+        - 'songmu/tagpr@v1.22.1'
     '.github/workflows/docs-deploy.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/cachix-action@v18'
@@ -27,11 +27,11 @@ workflows:
         - 'actions/labeler@v7.0.0'
     '.github/workflows/pnpm.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/upload-artifact@v7.0.2'
         - 'cachix/install-nix-action@v32.1.1'
-        - 'peter-evans/create-pull-request@v8.1.4'
+        - 'peter-evans/create-pull-request@v8.1.5'
 dependencies:
     'actions/attest@v4.2.2':
         ref: 'v4.2.2'
@@ -43,9 +43,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.4.0':
-        ref: 'v3.4.0'
-        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+    'actions/create-github-app-token@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
     'actions/download-artifact@v8.0.2':
@@ -88,13 +88,13 @@ dependencies:
         commit: 'sha1-e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         owner_id: 124156
         repo_id: 743626948
-    'peter-evans/create-pull-request@v8.1.4':
-        ref: 'v8.1.4'
-        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
+    'peter-evans/create-pull-request@v8.1.5':
+        ref: 'v8.1.5'
+        commit: 'sha1-e5b5aa8e18f676760a46ca8f5678522165749f77'
         owner_id: 18365890
         repo_id: 197176365
-    'songmu/tagpr@v1.22.0':
-        ref: 'v1.22.0'
-        commit: 'sha1-047aec4b6c0ce166f52958b5a97f5a3d927fd65b'
+    'songmu/tagpr@v1.22.1':
+        ref: 'v1.22.1'
+        commit: 'sha1-73186501bab29a71f1a712b7b2268ee84ba29ed4'
         owner_id: 177122
         repo_id: 524603982
