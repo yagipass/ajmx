@@ -104,10 +104,12 @@
               };
             };
 
-            jactionlint = {
-              enable = true;
-              package = pkgs.jactionlint;
-              entry = "${lib.getExe pkgs.jactionlint} --shellcheck=${lib.getExe pkgs.shellcheck} --pyflakes=${lib.getExe pkgs.python3Packages.pyflakes}";
+            arbitre = {
+              # nixpkgs has no arbitre 3.2.0 for aarch64-linux: a test with a time limit fails there.
+              # CI still runs this hook on x86_64-linux and aarch64-darwin.
+              enable = pkgs.stdenv.hostPlatform.system != "aarch64-linux";
+              package = pkgs.arbitre;
+              entry = "${lib.getExe pkgs.arbitre} --shellcheck=${lib.getExe pkgs.shellcheck} --pyflakes=${lib.getExe pkgs.python3Packages.pyflakes}";
               files = "^\\.github/|(^|/)action\\.ya?ml$";
               pass_filenames = false;
             };
