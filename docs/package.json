@@ -11,7 +11,7 @@
   "devDependencies": {
     "@ox-content/vite-plugin": "3.16.4",
     "vite": "8.4.6",
-    "wrangler": "4.176.0"
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@12.30.1"
 }
